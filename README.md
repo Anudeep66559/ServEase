@@ -1,10 +1,10 @@
-# ServEase | Service Booking Platform
+# ServEase – Service Booking Platform
 
-**A role-based service booking and management platform built with Java, Spring Boot, MySQL and JavaScript.**
+**A full-stack service booking and management application built using Java, Spring Boot, MySQL, HTML, CSS and JavaScript.**
 
-ServEase is a full-stack web application designed to simplify the process of discovering, booking and managing services. It connects customers with service providers through a centralized platform, while providing administrators with tools to manage users, services and bookings.
+ServEase is a role-based web application that simplifies the process of discovering, booking and managing services. It connects customers with service providers through a centralized platform and provides administrators with tools to manage users, services and bookings.
 
-The application implements role-based access control, secure authentication, service management and appointment booking with validation to prevent scheduling conflicts.
+The application features secure authentication, role-based authorization, service management, appointment scheduling and booking lifecycle management.
 
 ---
 
@@ -12,24 +12,24 @@ The application implements role-based access control, secure authentication, ser
 
 ServEase provides three dedicated interfaces:
 
-| Role | Responsibilities |
+| User Role | Description |
 |---|---|
-| Customer | Browse services, book appointments and manage bookings. |
-| Service Provider | Manage services, handle customer bookings and update booking status. |
-| Administrator | Manage users, providers, services and platform bookings. |
+| Customer | Browse services, book appointments and manage personal bookings. |
+| Service Provider | Manage services, handle customer bookings and update booking statuses. |
+| Administrator | Manage users, providers, services and all platform bookings. |
 
 ## Key Features
 
-### Customer Portal
-- Secure registration and login.
+### 1. Customer Portal
+- Secure user registration and login.
 - Browse available and active services.
-- Book services by selecting a date and time.
+- Book appointments by selecting a date and time.
 - View personal booking history.
 - Cancel pending bookings.
+- Track booking status.
 - Change account password.
-- View booking status and service details.
 
-### Service Provider Portal
+### 2. Service Provider Portal
 - Secure provider authentication.
 - Create, update and manage personal services.
 - Activate or deactivate service availability.
@@ -38,16 +38,18 @@ ServEase provides three dedicated interfaces:
 - Mark accepted bookings as completed.
 - Change account password.
 
-### Admin Dashboard
+### 3. Admin Dashboard
 - Centralized dashboard with platform statistics.
 - View and manage registered users.
 - Create and manage service provider accounts.
 - Update user roles.
 - Manage all platform services.
 - Control service availability.
-- View and manage customer bookings.
+- View and manage all customer bookings.
 - Monitor booking statuses and platform activity.
 - Change administrator password.
+
+---
 
 ## Technology Stack
 
@@ -59,51 +61,55 @@ ServEase provides three dedicated interfaces:
 | Database | MySQL |
 | ORM | Spring Data JPA, Hibernate |
 | Authentication | Spring Security, JWT |
-| Password Security | BCrypt |
+| Password Hashing | BCrypt |
 | Frontend | HTML5, CSS3, JavaScript |
 | Build Tool | Maven |
 | Testing | JUnit, Mockito, Spring Boot Test, H2 |
 | API Testing | VS Code REST Client |
 | Version Control | Git and GitHub |
 
+---
+
 ## Application Architecture
 
-The application follows a layered backend architecture.
+ServEase follows a layered backend architecture that separates request handling, business logic and database operations.
 
 ```text
-                 Frontend
-          HTML | CSS | JavaScript
-                    |
-                    v
-               REST APIs
-                    |
-                    v
-               Controllers
-                    |
-                    v
-                Services
-             Business Logic
-                    |
-                    v
-               Repositories
-                    |
-                    v
-              MySQL Database
+                  Frontend
+             HTML | CSS | JavaScript
+                       |
+                       v
+                  REST APIs
+                       |
+                       v
+                  Controllers
+                       |
+                       v
+                    Services
+                 Business Logic
+                       |
+                       v
+                  Repositories
+                       |
+                       v
+                 MySQL Database
 ```
 
-**Architecture layers:**
+### Backend Layers
 
 - **Controller:** Handles HTTP requests and API responses.
 - **Service:** Implements business logic and validation.
-- **Repository:** Handles database operations using Spring Data JPA.
-- **Model:** Defines application entities and relationships.
-- **DTO:** Transfers structured data between the frontend and backend.
+- **Repository:** Manages database operations using Spring Data JPA.
+- **Model:** Defines application entities and database relationships.
+- **DTO:** Transfers structured data between application layers.
 - **Config:** Contains application security and configuration.
+
+---
 
 ## Project Structure
 
 ```text
-service-booking/
+ServEase/
 │
 ├── src/
 │   ├── main/
@@ -132,6 +138,7 @@ service-booking/
 │   ├── provider-dashboard.html
 │   └── admin-dashboard.html
 │
+├── .mvn/
 ├── .gitignore
 ├── pom.xml
 ├── mvnw
@@ -139,25 +146,30 @@ service-booking/
 └── README.md
 ```
 
+---
+
 ## Getting Started
 
-Follow these instructions to run ServEase locally.
+Follow these instructions to set up and run ServEase locally.
 
 ### Prerequisites
 
 Make sure the following are installed:
 
-- Java Development Kit 21
-- MySQL Server and MySQL Workbench
+- Java Development Kit (JDK) 21
+- MySQL Server
+- MySQL Workbench
 - Visual Studio Code
-- Maven (optional, Maven Wrapper is included)
+- Git
 - VS Code Live Server extension
+
+Maven does not need to be installed separately because the project includes Maven Wrapper.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Anudeep66559/ServEase
-cd service-booking
+git clone https://github.com/Anudeep66559/ServEase.git
+cd ServEase
 ```
 
 ### 2. Create the Database
@@ -185,19 +197,19 @@ Example database URL:
 jdbc:mysql://localhost:3306/service_booking
 ```
 
-Use a secure JWT secret of at least 32 bytes.
+Use a secure JWT secret containing at least 32 bytes.
 
-**Security note:** Never commit actual database credentials, JWT secrets or tokens to the repository.
+**Security Note:** Never commit actual database credentials, JWT secrets or authentication tokens to the GitHub repository.
 
 ### 4. Run the Backend
 
-From the project root, execute:
+From the project root directory, execute the following command on Windows:
 
-```bash
+```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The backend starts at:
+The backend will start at:
 
 ```text
 http://localhost:8080
@@ -214,11 +226,13 @@ http://localhost:8080
 http://127.0.0.1:5500
 ```
 
-Ensure the backend is running before using the frontend.
+Ensure the backend is running before accessing the application.
+
+---
 
 ## API Overview
 
-The backend exposes RESTful endpoints for the following modules:
+The backend exposes RESTful APIs for the following modules:
 
 | Module | Base Endpoint | Purpose |
 |---|---|---|
@@ -230,19 +244,23 @@ The backend exposes RESTful endpoints for the following modules:
 | Administration | `/admin` | Administrative operations |
 | Dashboard | `/admin/dashboard` | Platform statistics |
 
-**Authentication:** Protected endpoints require a valid JWT token in the Authorization header.
+### Authentication
+
+Protected endpoints require a valid JWT token in the Authorization header.
 
 ```http
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
+---
+
 ## Security and Business Logic
 
-ServEase incorporates the following security and business rules:
+ServEase incorporates the following security measures and business rules:
 
 - JWT-based stateless authentication.
 - Role-based access control for Customer, Provider and Admin.
-- BCrypt password encryption.
+- BCrypt password hashing.
 - Request validation using Jakarta Bean Validation.
 - Providers can manage only their own services.
 - Customers can access only their own bookings.
@@ -253,34 +271,42 @@ ServEase incorporates the following security and business rules:
 - Service deletion is restricted when booking history exists.
 - Password changes require verification of the current password.
 
+---
+
 ## Booking Lifecycle
 
 A booking follows a controlled status transition:
 
 ```text
-          PENDING
-          /     \
-         /       \
-    ACCEPTED    REJECTED
-        |
-        |
-    COMPLETED
+                 PENDING
+                /       \
+               v         v
+          ACCEPTED     REJECTED
+              |
+              v
+          COMPLETED
 
-    PENDING
-       |
-    CANCELLED
+          PENDING
+              |
+              v
+          CANCELLED
 ```
+
+### Booking Rules
 
 - Customers can cancel their own pending bookings.
 - Providers can accept or reject pending bookings associated with their services.
 - Accepted bookings can be marked as completed.
 - Rejected, cancelled and completed bookings are terminal states.
+- Cancelled or rejected bookings do not block the same service time slot from being booked again.
+
+---
 
 ## Testing
 
 The backend includes unit and integration tests covering:
 
-- Service and customer operations.
+- Customer and service operations.
 - Booking creation and cancellation.
 - Booking status transitions.
 - Authentication and authorization.
@@ -288,7 +314,9 @@ The backend includes unit and integration tests covering:
 - Duplicate booking prevention.
 - Role-based access restrictions.
 
-The backend test suite successfully passed **74 tests** during development.
+**Development testing result:** The backend test suite successfully passed 74 tests during development.
+
+---
 
 ## Future Enhancements
 
@@ -311,7 +339,8 @@ Potential improvements for future versions include:
 B.Tech – Civil Engineering  
 Indian Institute of Technology Hyderabad
 
-GitHub: https://github.com/Anudeep66559
+- **GitHub:** [Anudeep66559](https://github.com/Anudeep66559)
+- **Project Repository:** [ServEase](https://github.com/Anudeep66559/ServEase)
 
 ---
 
