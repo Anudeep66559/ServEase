@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServEase | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">ServEase</h2>
+        <p class="role-label">ADMIN PANEL</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-section="overview">Overview</a>
+            <a href="#" class="nav-link" data-section="users">Manage Users</a>
+            <a href="#" class="nav-link" data-section="providers">Manage Providers</a>
+            <a href="#" class="nav-link" data-section="services">Manage Services</a>
+            <a href="#" class="nav-link" data-section="bookings">Manage Bookings</a>
+            <a href="#" class="nav-link" data-section="profile">My Profile</a>
+        </nav>
+
+        <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Overview</h1>
+                <p>Manage your ServEase platform</p>
+            </div>
+
+            <div class="admin-info">
+                <span id="adminName">Administrator</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="content-section active">
+            <h2>Platform Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Users</p>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Providers</p>
+                    <h2 id="totalProviders">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Services</p>
+                    <h2 id="totalServices">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Bookings</p>
+                    <h2 id="pendingBookings">0</h2>
+                </div>
+            </div>
+
+            <div class="overview-details">
+                <div class="panel">
+                    <h3>Service Availability</h3>
+                    <p>Active Services: <strong id="activeServices">0</strong></p>
+                    <p>Inactive Services: <strong id="inactiveServices">0</strong></p>
+                </div>
+
+                <div class="panel">
+                    <h3>Booking Status</h3>
+                    <p>Accepted: <strong id="acceptedBookings">0</strong></p>
+                    <p>Rejected: <strong id="rejectedBookings">0</strong></p>
+                    <p>Completed: <strong id="completedBookings">0</strong></p>
+                    <p>Cancelled: <strong id="cancelledBookings">0</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- USERS -->
+        <section id="users" class="content-section">
+            <h2>Manage Users</h2>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PROVIDERS -->
+        <section id="providers" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h2>Manage Providers</h2>
+                    <p>Create and manage service provider accounts.</p>
+                </div>
+
+                <button id="addProviderBtn" class="primary-btn">
+                    + Add Provider
+                </button>
+            </div>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Experience</th>
+                        </tr>
+                    </thead>
+                    <tbody id="providersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="content-section">
+            <h2>Manage Services</h2>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Service</th>
+                            <th>Price</th>
+                            <th>Provider</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BOOKINGS -->
+        <section id="bookings" class="content-section">
+            <h2>Manage Bookings</h2>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="content-section">
+            <h2>Admin Profile</h2>
+
+            <div class="panel profile-panel">
+                <p><strong>Name:</strong> <span id="profileName"></span></p>
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <p><strong>Role:</strong> <span id="profileRole"></span></p>
+
+                <button type="button" id="changePasswordBtn" class="primary-btn">
+                    Change Password
+                </button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD PROVIDER MODAL -->
+<div id="providerModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Create Provider Account</h2>
+            <button type="button" id="closeProviderModal">&times;</button>
+        </div>
+
+        <form id="providerForm">
+
+            <label for="providerName">Full Name</label>
+            <input type="text" id="providerName"
+                   placeholder="Enter provider name" required>
+
+            <label for="providerEmail">Email</label>
+            <input type="email" id="providerEmail"
+                   placeholder="Enter email address" required>
+
+            <label for="providerPassword">Temporary Password</label>
+            <input type="password" id="providerPassword"
+                   placeholder="Enter temporary password"
+                   minlength="8" required>
+
+            <label for="providerPhone">Phone Number</label>
+            <input type="tel" id="providerPhone"
+                   placeholder="10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="providerExperience">Years of Experience</label>
+            <input type="number" id="providerExperience"
+                   min="0" value="0" required>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelProviderBtn" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="createProviderBtn" class="primary-btn">
+                    Create Provider
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Change Password</h2>
+            <button type="button" id="closePasswordModal">&times;</button>
+        </div>
+
+        <form id="changePasswordForm">
+
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword"
+                   autocomplete="current-password" required>
+
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword"
+                   minlength="8" autocomplete="new-password" required>
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword"
+                   minlength="8" autocomplete="new-password" required>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelPasswordBtn" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="savePasswordBtn" class="primary-btn">
+                    Update Password
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="admin-dashboard.js"></script>
+</body>
+</html>

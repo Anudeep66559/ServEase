@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServEase | Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="auth-layout">
+
+        <section class="brand-panel">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <span>ServEase</span>
+            </div>
+
+            <div class="brand-content">
+                <span class="eyebrow">SERVICE BOOKING, SIMPLIFIED</span>
+                <h1>More time for what matters.</h1>
+                <p>
+                    Discover trusted professionals, book services effortlessly,
+                    and manage everything from one place.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        <span>Trusted service professionals</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        <span>Simple and flexible bookings</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        <span>All your appointments in one place</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span>© 2026 ServEase</span>
+                <span>Built for better everyday living.</span>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-container">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">S</div>
+                    <span>ServEase</span>
+                </div>
+
+                <div class="form-heading">
+                    <span class="eyebrow">WELCOME TO SERVEASE</span>
+                    <h2 id="formTitle">Welcome back</h2>
+                    <p id="formSubtitle">Enter your details to access your account.</p>
+                </div>
+
+                <form id="authForm">
+
+                    <div class="form-group" id="nameGroup" hidden>
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" id="togglePassword" class="password-toggle">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="phoneGroup" hidden>
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" placeholder="10-digit phone number">
+                    </div>
+
+                    <button type="submit" class="submit-button" id="submitButton">
+                        Sign in <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="formMessage"></p>
+
+                </form>
+
+                <div class="switch-form">
+                    <span id="switchText">Don't have an account?</span>
+                    <button type="button" id="switchButton">Create account</button>
+                </div>
+
+                <p class="security-note">
+                    Your account information is kept secure.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

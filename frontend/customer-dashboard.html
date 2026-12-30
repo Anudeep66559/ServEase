@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServEase | Customer Dashboard</title>
+
+    <link rel="stylesheet" href="customer-dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>ServEase</span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-section="overview">
+                <span>▦</span> Overview
+            </button>
+
+            <button class="nav-item" data-section="services">
+                <span>⌕</span> Explore Services
+            </button>
+
+            <button class="nav-item" data-section="bookings">
+                <span>▣</span> My Bookings
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">ACCOUNT</div>
+
+            <button class="nav-item" data-section="profile">
+                <span>◉</span> My Profile
+            </button>
+
+            <button class="nav-item logout-button" id="logoutButton">
+                <span>↪</span> Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">CUSTOMER PORTAL / OVERVIEW</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <div>
+                    <strong id="headerUserName">Customer</strong>
+                    <small>Customer account</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section class="dashboard-section" id="overviewSection">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-label">CUSTOMER DASHBOARD</span>
+                    <h1>Welcome back, <span id="welcomeName">Customer</span>!</h1>
+                    <p>Manage your services and appointments from one place.</p>
+                </div>
+
+                <button class="primary-button" data-section="services">
+                    Explore services →
+                </button>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h3>Your activity</h3>
+                    <p>Here's an overview of your bookings.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <p>Total bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending bookings</p>
+                    <h2 id="pendingBookings">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Accepted bookings</p>
+                    <h2 id="acceptedBookings">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">★</div>
+                    <p>Completed bookings</p>
+                    <h2 id="completedBookings">0</h2>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h3>Recent bookings</h3>
+                    <p>Your latest service appointments.</p>
+                </div>
+
+                <button class="text-button" data-section="bookings">
+                    View all →
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentBookingsBody">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading bookings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SERVICES -->
+        <section class="dashboard-section" id="servicesSection" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore services</h2>
+                    <p>Find the right professional service for your needs.</p>
+                </div>
+            </div>
+
+            <div id="servicesGrid" class="services-grid">
+                <p class="empty-message">Loading available services...</p>
+            </div>
+
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="dashboard-section" id="bookingsSection" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My bookings</h2>
+                    <p>Track and manage your appointments.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="allBookingsBody">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Loading bookings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section class="dashboard-section" id="profileSection" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My profile</h2>
+                    <p>Your account information.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <div class="profile-details">
+                    <div>
+                        <label>Full name</label>
+                        <p id="profileName">-</p>
+                    </div>
+
+                    <div>
+                        <label>Email address</label>
+                        <p id="profileEmail">-</p>
+                    </div>
+
+                    <div>
+                        <label>Account role</label>
+                        <p>Customer</p>
+                    </div>
+
+                    <button type="button" class="primary-button"
+                            id="changePasswordButton">
+                        Change Password
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <p class="dashboard-message" id="dashboardMessage"></p>
+
+    </main>
+
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal" hidden>
+
+    <div class="booking-modal">
+
+        <button class="close-button" id="closeModal">×</button>
+
+        <span class="welcome-label">NEW APPOINTMENT</span>
+
+        <h2>Book a service</h2>
+        <p id="selectedServiceName">Selected service</p>
+
+        <form id="bookingForm">
+
+            <label for="bookingDate">Booking date</label>
+            <input type="date" id="bookingDate" required>
+
+            <label for="bookingTime">Booking time</label>
+            <input type="time" id="bookingTime" required>
+
+            <button type="submit" class="primary-button" id="confirmBookingButton">
+                Confirm booking
+            </button>
+
+            <p id="bookingMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div class="modal-overlay" id="passwordModal" hidden>
+
+    <div class="booking-modal password-modal">
+
+        <button class="close-button" id="closePasswordModal">×</button>
+
+        <span class="welcome-label">ACCOUNT SECURITY</span>
+
+        <h2>Change Password</h2>
+        <p>Update your account password.</p>
+
+        <form id="changePasswordForm">
+
+            <label for="currentPassword">Current password</label>
+            <input type="password" id="currentPassword"
+                   autocomplete="current-password" required>
+
+            <label for="newPassword">New password</label>
+            <input type="password" id="newPassword"
+                   minlength="8" autocomplete="new-password" required>
+
+            <label for="confirmPassword">Confirm new password</label>
+            <input type="password" id="confirmPassword"
+                   minlength="8" autocomplete="new-password" required>
+
+            <button type="submit" class="primary-button"
+                    id="savePasswordButton">
+                Update Password
+            </button>
+
+            <p id="passwordMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="customer-dashboard.js"></script>
+
+</body>
+</html>
